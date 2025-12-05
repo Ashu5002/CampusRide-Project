@@ -1,0 +1,14 @@
+com\campusride\backend\payload\RideRequest.class
+com\campusride\backend\payload\BookingRequest.class
+com\campusride\backend\BackendApplication.class
+com\campusride\backend\config\DataLoader.class
+com\campusride\backend\config\WebConfig.class
+com\campusride\backend\controller\ChatHistoryController.class
+com\campusride\backend\payload\RideResponse.class
+com\campusride\backend\repository\ChatMessageRepository.class
+com\campusride\backend\controller\GlobalExceptionHandler.class
+com\campusride\backend\entity\ChatMessage.class
+com\campusride\backend\config\WebSocketConfig.class
+com\campusride\backend\controller\ChatController.class
+com\campusride\backend\repository\UserRepository.class
+com\campusride\backend\config\MethodSecurityConfig.class

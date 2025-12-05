@@ -1,0 +1,240 @@
+/* src/styles/HomeStyles.css
+   Dark, classic, slightly neon VFX UI for home page.
+   Improved: readability, contrast, stacking, input text clarity.
+*/
+
+:root{
+  --bg-dark: #0b0f14;
+  --card-bg: rgba(10,14,19,0.78); /* darker for better contrast */
+  --glass: rgba(255,255,255,0.04);
+  --accent-1: #7a5bff;
+  --accent-2: #00d3ff;
+  --accent-3: #6fffc3;
+  --muted: rgba(255,255,255,0.85); /* brighter */
+  --muted-weak: rgba(255,255,255,0.72);
+  --soft: rgba(255,255,255,0.06);
+}
+
+/* reset and font */
+*{box-sizing:border-box; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+
+/* root wrapper */
+.home-root{
+  background: transparent;
+  color: white;
+  min-height: 100vh;
+}
+
+/* HERO — keep image behind intact */
+.hero{
+  width:100%;
+  height: 360px;
+  position: relative;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+/* overlay dark gradient; increased top padding so navbar doesn't overlap text */
+.hero-overlay{
+  width:100%;
+  height:100%;
+  background: linear-gradient(180deg, rgba(2,6,10,0.40), rgba(2,6,10,0.65));
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 56px 56px 36px 56px; /* more top padding to avoid navbar overlap */
+  position:relative;
+  overflow:hidden;
+  z-index:0;
+}
+
+/* Hero text: ensure strong contrast and stacking above overlay */
+.hero-content { position: relative; z-index: 3; max-width: 65%; }
+.hero-title{
+  margin:0;
+  font-size:44px;
+  font-weight:800;
+  letter-spacing:0.4px;
+  color:#ffffff;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+.hero-sub{
+  margin:8px 0 0 0;
+  color: var(--muted-weak);
+  font-size:16px;
+}
+
+/* badge */
+.hero-badge{
+  background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  color: #021;
+  padding:8px 14px;
+  border-radius:22px;
+  font-weight:700;
+  box-shadow: 0 8px 30px rgba(10,20,40,0.45);
+  transform: translateY(-6px);
+  z-index:3;
+}
+
+/* MAIN */
+.main-wrap{
+  padding: 36px 56px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+}
+
+/* FIND RIDES CARD - darker and stronger contrast */
+.find-rides-card{
+  display:flex;
+  gap: 20px;
+  background: linear-gradient(180deg, rgba(8,10,12,0.88), rgba(12,14,16,0.82));
+  border-radius: 16px;
+  padding: 26px;
+  position: relative;
+  overflow: visible;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 24px 60px rgba(3,7,10,0.75);
+  z-index:2;
+}
+
+/* left & right */
+.card-left{ flex:1.2; min-width:280px; }
+.card-right{ flex:.9; min-width:220px; display:flex; flex-direction:column; justify-content:space-between; }
+
+/* headings */
+.find-rides-card h2{ margin:0 0 10px 0; font-size:22px; color: #fff; font-weight:700; }
+
+/* search form wrappers */
+.search-form .fields{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px; align-items:center; }
+.field{
+  flex: 1 1 180px;
+  min-width:140px;
+  padding:12px 14px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #ffffff;
+  border-radius:10px;
+  outline:none;
+  font-size:14px;
+}
+.field::placeholder { color: rgba(255,255,255,0.56); }
+.field:focus { box-shadow: 0 10px 30px rgba(0,200,255,0.06); border-color: rgba(0,200,255,0.35); }
+
+/* date smaller */
+.field.date { max-width:170px; }
+
+/* controls */
+.controls{ display:flex; gap:12px; align-items:center; margin-top:6px; }
+.btn{
+  padding:10px 14px;
+  border-radius:10px;
+  border:0;
+  cursor:pointer;
+  font-weight:700;
+  background:transparent;
+  color:var(--muted);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+}
+.btn-ghost{
+  border:1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: #fff;
+}
+.btn-muted{
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #fff;
+}
+.btn-primary{
+  background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  color:#001a1a;
+  box-shadow: 0 14px 36px rgba(34,50,120,0.28);
+}
+
+/* hover */
+.btn:hover{ transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,0.5); opacity:1; }
+
+/* sort row */
+.sort-row{ margin-top:14px; display:flex; gap:8px; align-items:center; color:var(--muted-weak); }
+.select{ padding:8px 10px; border-radius:8px; background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color:var(--muted-weak) }
+
+/* right column text */
+.error-text{ color:#ff8b8b; font-weight:700; margin-bottom:6px; }
+.empty-text{ color: rgba(255,255,255,0.92); margin-bottom:12px; font-weight:600; }
+
+/* CTA area */
+.create-cta{ display:flex; justify-content:flex-end; align-items:center; gap:10px; }
+
+/* info row - darker cards with clear text */
+.info-row{ display:flex; gap:18px; margin-top:26px; flex-wrap:wrap; }
+.info-card{
+  flex:1;
+  min-width:200px;
+  background: linear-gradient(180deg, rgba(6,8,10,0.86), rgba(10,12,14,0.80));
+  border-radius:12px;
+  padding:18px;
+  border:1px solid rgba(255,255,255,0.035);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  color: rgba(255,255,255,0.94);
+}
+.info-card h3{ margin:0 0 8px 0; color:#fff; font-size:16px; }
+.info-card p{ color: rgba(255,255,255,0.85); line-height:1.45; font-size:14px; }
+
+/* VFX layers - tone down opacity so text stays readable */
+.vfx-particles{
+  position:absolute;
+  left: 8px;
+  top: -18px;
+  width: 220px;
+  height: 120px;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 10% 30%, rgba(255,255,255,0.04) 0 6px, transparent 7px),
+    radial-gradient(circle at 60% 60%, rgba(255,255,255,0.03) 0 6px, transparent 7px),
+    radial-gradient(circle at 90% 10%, rgba(255,255,255,0.02) 0 4px, transparent 5px);
+  filter: blur(6px);
+  animation: drift 14s linear infinite;
+  opacity:0.6;
+  mix-blend-mode: screen;
+  z-index: 1;
+}
+@keyframes drift{ 0%{ transform: translateX(0) } 50%{ transform: translateX(12px) translateY(-8px) } 100%{ transform: translateX(0) } }
+
+.vfx-gradient{
+  position:absolute;
+  right:-60px;
+  bottom:-40px;
+  width:320px;
+  height:320px;
+  background: radial-gradient(circle at 30% 30%, rgba(122,91,255,0.10), rgba(0,211,255,0.06) 35%, rgba(110,255,195,0.04) 55%, transparent 65%);
+  filter: blur(36px);
+  opacity:0.6;
+  pointer-events:none;
+  animation: orb 9s ease-in-out infinite;
+  mix-blend-mode: screen;
+  z-index: 1;
+}
+@keyframes orb{ 0%{ transform: translateY(0) } 50%{ transform: translateY(12px) } 100%{ transform: translateY(0) } }
+
+/* ensure stacking so card & hero text sit above VFX */
+.hero-overlay, .hero-content, .find-rides-card, .info-row { position: relative; z-index: 3; }
+
+/* navbar space fix (if your navbar is fixed at top) */
+body > .navbar, .navbar { z-index: 50; } /* if your navbar has class navbar; adjust if needed */
+
+/* responsive */
+@media (max-width: 920px){
+  .hero{ height:300px }
+  .hero-overlay{ padding: 36px 20px; flex-direction:column; align-items:flex-start; gap:12px; }
+  .main-wrap{ padding: 24px 20px; }
+  .find-rides-card{ flex-direction:column; }
+  .card-right{ width:100%; }
+  .vfx-gradient{ display:none; }
+}
+@media (max-width: 520px){
+  .hero-title{ font-size:30px }
+  .hero-sub{ font-size:14px }
+  .field{ min-width:100%; }
+  .controls{ flex-direction:column; align-items:stretch; }
+  .sort-row{ flex-direction:column; align-items:flex-start; gap:6px; }
+}

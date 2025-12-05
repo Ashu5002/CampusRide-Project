@@ -1,0 +1,106 @@
+/* ======================= */
+/*     ADMIN DARK THEME    */
+/* ======================= */
+
+:root {
+  --bg-dark: #0d0f12;
+  --card-dark: #16181d;
+  --table-dark: #1c1e23;
+  --text-light: #f5f7fa;
+  --text-muted: #a5aab3;
+  --accent: #3b82f6;
+  --danger: #ff6b6b;
+  --border-dark: rgba(255, 255, 255, 0.06);
+}
+
+.admin-root {
+  background: var(--bg-dark);
+  min-height: 100vh;
+  padding: 40px;
+  color: var(--text-light);
+}
+
+/* Header */
+.admin-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.admin-header h2 {
+  color: var(--text-light);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.admin-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+}
+
+/* Table card */
+.admin-table-wrap {
+  background: var(--card-dark);
+  padding: 28px;
+  border-radius: 14px;
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* Table */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table thead tr th {
+  background: var(--table-dark);
+  color: var(--text-light);
+  padding: 14px;
+  border-bottom: 1px solid var(--border-dark);
+  text-align: left;
+}
+
+.admin-table tbody tr td {
+  padding: 14px;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.admin-table tbody tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+/* Buttons */
+.btn {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.15s ease;
+}
+
+/* Verify Button */
+.btn.small {
+  padding: 6px 14px;
+}
+
+.btn.small.danger {
+  background: rgba(255, 107, 107, 0.15);
+  color: var(--danger);
+}
+
+.btn.small.danger:hover {
+  background: rgba(255, 107, 107, 0.25);
+}
+
+/* Verified Disabled */
+.btn[disabled] {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}

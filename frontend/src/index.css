@@ -1,0 +1,10 @@
+/* Add this rule to set the entire body background to black */
+body {
+    background-color: #000000; /* Black */
+    color: #ffffff; /* Default text color to white */
+}
+
+/* Optional: Ensure the root container inside the body also uses the full height */
+#root, .App {
+    min-height: 100vh;
+}

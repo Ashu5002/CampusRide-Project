@@ -1,0 +1,341 @@
+/* src/components/Login.css
+   Black / bgm theme: glass VFX tuned for deep dark background.
+   Paste this into src/components/Login.css to replace the existing file.
+*/
+
+:root{
+  --bg-glass: rgba(0,0,0,0.55);
+  --card-accent-1: #7b61ff;
+  --card-accent-2: #00c2ff;
+  --card-accent-3: #5af7a0;
+  --text-weak: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.68);
+  --glass-edge: rgba(255,255,255,0.04);
+  --focus: rgba(59,130,246,0.16);
+  --card-surface: rgba(12,14,16,0.6);
+}
+
+/* reset box sizing */
+*{box-sizing:border-box}
+
+/* Container filling the hero region — height should match your hero area */
+.login-hero-overlay{
+  width:100%;
+  min-height:420px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:36px 18px;
+  position:relative;
+  pointer-events:none; /* only card children will accept input */
+}
+
+/* wrapper keeps things centered */
+.login-center-wrap{
+  width:100%;
+  max-width:980px;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:20px;
+  pointer-events:auto;
+}
+
+/* ---- GLASS CARD ---- */
+.login-card{
+  width:100%;
+  max-width:520px;
+  /* darker glass surface */
+  background:
+    linear-gradient(180deg,
+      rgba(255,255,255,0.02) 0%,
+      rgba(10,12,14,0.56) 30%,
+      rgba(6,8,10,0.72) 100%);
+  border-radius:18px;
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(8px) saturate(1.05);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 12px 38px rgba(0,0,0,0.72),
+    0 1px 0 rgba(255,255,255,0.01) inset;
+  transform: translateY(10px);
+  animation: cardPop .52s cubic-bezier(.2,.9,.3,1) both;
+  color: var(--text-weak);
+}
+
+/* animated gradient border glow (outer) */
+.login-card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: linear-gradient(90deg, var(--card-accent-1), var(--card-accent-2), var(--card-accent-3));
+  filter: blur(14px) saturate(1.05);
+  opacity:0.9;
+  z-index:0;
+  transform: translateZ(0);
+  mask: linear-gradient(#000 0 0);
+  pointer-events:none;
+  animation: borderShift 6s linear infinite;
+}
+
+/* thin animated border using pseudo-element */
+.login-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:18px;
+  padding:1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* ensure content above decorations */
+.login-card > * { position:relative; z-index:2 }
+
+@keyframes cardPop{
+  from { transform: translateY(36px) scale(.98); opacity:0; }
+  to   { transform: translateY(0) scale(1); opacity:1; }
+}
+@keyframes borderShift{
+  0%{ transform: rotate(0deg) scale(1) }
+  50%{ transform: rotate(180deg) scale(1.02) }
+  100%{ transform: rotate(360deg) scale(1) }
+}
+
+/* Title */
+.card-top .brand{
+  margin:0;
+  font-size:26px;
+  color: #ffffff;
+  font-weight:800;
+  letter-spacing:0.3px;
+  text-shadow: 0 6px 22px rgba(0,0,0,0.7);
+}
+.card-top .subtitle{
+  margin:6px 0 16px 0;
+  color: var(--muted);
+  font-size:13px;
+}
+
+/* ---- FORM ---- */
+.login-form{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+/* field wrapper to host floating label & icon */
+.field{
+  position:relative;
+  display:block;
+}
+
+/* input */
+.input{
+  width:100%;
+  padding:14px 14px 12px 14px;
+  border-radius:12px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.45));
+  border: 1px solid rgba(255,255,255,0.03);
+  color: #fff;
+  outline:none;
+  font-size:14px;
+  transition: box-shadow .18s, transform .12s, border-color .12s;
+  caret-color: var(--card-accent-2);
+  backdrop-filter: blur(4px);
+}
+
+/* subtle inner glass highlight */
+.input::placeholder{ color: transparent; }
+
+/* floating label — starts centered vertically */
+.floating-label{
+  position:absolute;
+  left:16px;
+  top:50%;
+  transform: translateY(-50%);
+  pointer-events:none;
+  color: var(--muted);
+  font-size:13px;
+  transition: transform .16s, top .16s, font-size .16s, color .12s;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+}
+
+/* lift label when input focused OR has value (class added by component) */
+.field.has-val .floating-label,
+.input:focus + .floating-label,
+.input:not(:placeholder-shown) + .floating-label {
+  top:10px;
+  transform:none;
+  font-size:12px;
+  color: #e8fbff;
+}
+
+/* focus state */
+.input:focus{
+  border-color: rgba(0,200,255,0.48);
+  box-shadow: 0 10px 30px rgba(0,180,240,0.06), 0 0 0 6px var(--focus);
+  transform: translateY(-1px);
+}
+
+/* supporting row (button + link) */
+.form-row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:6px;
+}
+
+/* button styles */
+.btn{
+  padding:10px 18px;
+  border-radius:12px;
+  border:0;
+  cursor:pointer;
+  font-weight:700;
+  min-width:120px;
+  transition: transform .12s ease, box-shadow .12s, opacity .12s;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.btn.primary{
+  background: linear-gradient(90deg,var(--card-accent-1),var(--card-accent-2));
+  color:#021;
+  color: #fff;
+  letter-spacing:0.3px;
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 14px 40px rgba(59,130,246,0.12);
+}
+
+/* hover / active */
+.btn.primary:hover{ transform: translateY(-4px); box-shadow: 0 28px 60px rgba(34,50,120,0.16); }
+.btn.primary:active{ transform: translateY(-1px) scale(.997); }
+
+/* disabled */
+.btn.primary:disabled{
+  opacity:0.72;
+  cursor:default;
+  transform:none;
+  box-shadow:none;
+}
+
+/* link */
+.link-muted{
+  color: var(--muted);
+  text-decoration:none;
+  font-size:13px;
+}
+
+/* footer */
+.card-footer{
+  margin-top:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color: var(--muted);
+  font-size:12px;
+}
+.socials{ display:flex; gap:8px; }
+.icon-btn{
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  padding:8px 10px;
+  border-radius:10px;
+  color:#fff;
+}
+
+/* ---- EXTRA VFX LAYERS ---- */
+
+/* soft shining gradient orb behind card (large) */
+.vfx-gradient-orb{
+  position:absolute;
+  right:-8%;
+  top:-12%;
+  width:420px;
+  height:420px;
+  background: radial-gradient(circle at 30% 30%,
+    rgba(123,97,255,0.12),
+    rgba(0,194,255,0.08) 30%,
+    rgba(90,247,160,0.04) 55%,
+    transparent 60%);
+  filter: blur(46px) saturate(1.02);
+  pointer-events:none;
+  opacity:0.95;
+  animation: orbFloat 9s ease-in-out infinite;
+  z-index:0;
+}
+
+/* subtle shine ribbon */
+.vfx-shine{
+  position:absolute;
+  top:-38%;
+  right:-18%;
+  width:420px;
+  height:420px;
+  background: radial-gradient(closest-side, rgba(255,255,255,0.03), rgba(255,255,255,0) 40%);
+  transform: rotate(25deg);
+  filter: blur(26px);
+  opacity:0.6;
+  pointer-events:none;
+  animation: floatShine 7s ease-in-out infinite;
+  z-index:0;
+}
+
+/* drifting particles using layered radial gradients */
+.vfx-particles{
+  position:absolute;
+  left:6%;
+  bottom:-6%;
+  width:260px;
+  height:160px;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 10% 30%, rgba(255,255,255,0.04) 0 6px, transparent 7px),
+    radial-gradient(circle at 60% 60%, rgba(255,255,255,0.03) 0 6px, transparent 7px),
+    radial-gradient(circle at 90% 10%, rgba(255,255,255,0.02) 0 4px, transparent 5px);
+  filter: blur(6px);
+  animation: particlesDrift 12s linear infinite;
+  opacity:0.9;
+  z-index:0;
+}
+
+@keyframes orbFloat{
+  0% { transform: translateY(0) scale(1) rotate(0deg); opacity:0.88 }
+  50% { transform: translateY(14px) scale(1.02) rotate(3deg); opacity:1 }
+  100% { transform: translateY(0) scale(1) rotate(0deg); opacity:0.88 }
+}
+@keyframes floatShine{
+  0% { transform: translateY(0) rotate(25deg); opacity:.45 }
+  50% { transform: translateY(18px) rotate(25deg); opacity:.75 }
+  100% { transform: translateY(0) rotate(25deg); opacity:.45 }
+}
+@keyframes particlesDrift{
+  0% { transform: translateX(0) translateY(0) }
+  50% { transform: translateX(12px) translateY(-12px) }
+  100% { transform: translateX(0) translateY(0) }
+}
+
+/* ---- accessibility & responsiveness ---- */
+
+/* reduce motion if user prefers reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .login-card, .vfx-shine, .vfx-particles, .vfx-gradient-orb { animation: none; transition: none; }
+}
+
+/* smaller screens */
+@media (max-width:640px){
+  .login-card{ padding:18px; border-radius:14px; max-width:92%; }
+  .vfx-gradient-orb{ display:none; }
+  .vfx-shine{ display:none; }
+}
